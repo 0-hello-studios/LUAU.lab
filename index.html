@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUAU.LAB — Learn Luau for Roblox</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0c0a12;--bg2:#12101c;--bg3:#1a1728;--bg4:#221f33;--bdr:#2a2640;--g:#f97316;--gd:#9a3412;--gg:rgba(249,115,22,.15);--y:#facc15;--yd:rgba(250,204,21,.08);--b:#38bdf8;--bd:rgba(56,189,248,.08);--r:#f87171;--p:#a78bfa;--o:#fb923c;--t1:#e8e4f0;--t2:#9e98b0;--t3:#5a5470}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--t1);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+header{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);background:var(--bg2);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bg);font-family:'Syne',sans-serif}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}.logo-text span{color:var(--g)}
+.hdr-r{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t2)}
+.xp{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600}
+.pbar{width:120px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}.pbar-f{height:100%;background:var(--g);transition:width .5s;border-radius:2px}
+.app{display:grid;grid-template-columns:250px 1fr;height:calc(100vh - 53px)}
+.sb{background:var(--bg2);border-right:1px solid var(--bdr);overflow-y:auto;padding:8px 0}
+.sb-sec{padding:12px 16px 4px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.sb-i{display:flex;align-items:center;gap:10px;padding:7px 16px;cursor:pointer;font-size:12px;color:var(--t2);transition:all .1s;border-left:2px solid transparent}
+.sb-i:hover{background:var(--bg4);color:var(--t1)}
+.sb-i.act{background:var(--gg);border-left-color:var(--g);color:var(--g)}
+.sb-i.done .si-n{background:var(--g);color:var(--bg)}
+.si-n{width:20px;height:20px;border-radius:5px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+.main{overflow-y:auto}.lv{max-width:900px;margin:0 auto;padding:32px 40px 60px}
+.l-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:14px;font-size:10px;color:var(--g);margin-bottom:12px}
+.l-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.l-desc{color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:24px}
+.blk{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.blk h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:8px}
+.blk p,.blk li{font-size:12.5px;line-height:1.7;color:var(--t2)}
+.blk code{background:var(--bg);padding:1px 6px;border-radius:3px;font-size:11.5px;color:var(--g);border:1px solid var(--bdr)}
+.cds{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px;margin:10px 0;font-size:12px;line-height:1.65;white-space:pre;overflow-x:auto;color:var(--t1)}
+.tip{background:var(--yd);border:1px solid rgba(250,204,21,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.tip strong{color:var(--y)}
+.note{background:var(--bd);border:1px solid rgba(56,189,248,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.note strong{color:var(--b)}
+/* Visual demo */
+.vd{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.vd h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px}
+.vd-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.vd-ctrl label{font-size:11px;color:var(--t2)}
+.vd-ctrl input,.vd-ctrl select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:4px 8px;border-radius:5px;font-family:inherit;font-size:12px;outline:none}
+.vd-ctrl input[type=range]{width:120px;accent-color:var(--g)}
+.vd-ctrl input[type=number]{width:55px}
+.vd-ctrl input[type=text]{width:140px}
+.vd-ctrl button{all:unset;cursor:pointer;padding:3px 10px;border-radius:5px;font-size:11px;font-family:inherit}
+.vd-out{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;font-size:13px;line-height:1.7;min-height:50px;transition:all .2s}
+.hl{background:var(--gg);border:1px solid var(--gd);padding:1px 4px;border-radius:3px;color:var(--g)}
+.dm{color:var(--t3)}.ac{color:var(--y)}
+.mem-boxes{display:flex;flex-wrap:wrap;gap:10px}
+.mem-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;min-width:70px;text-align:center;transition:all .3s}
+.mem-box.on{border-color:var(--g);box-shadow:0 0 12px var(--gg)}
+.mb-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.mb-v{font-size:16px;font-weight:600;color:var(--t1)}.mb-t{font-size:9px;color:var(--t3);margin-top:2px}
+.arr-vis{display:flex;gap:2px;flex-wrap:wrap}
+.arr-c{background:var(--bg2);border:1px solid var(--bdr);border-radius:5px;padding:6px 10px;font-size:12px;text-align:center;min-width:32px;transition:all .2s;position:relative}
+.arr-c.sel{border-color:var(--g);background:var(--gg);color:var(--g)}
+.arr-c .idx{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--t3)}
+/* Sandbox */
+.sbx{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sbx-h{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px}
+.sbx-lbl{color:var(--g);font-weight:600;display:flex;align-items:center;gap:6px}
+.sbx-lbl::before{content:'';width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sbx-run{background:var(--g);color:var(--bg);border:none;padding:4px 12px;border-radius:5px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.sbx-run:hover{filter:brightness(1.1)}
+.sbx-body{display:grid;grid-template-columns:1fr 1fr;min-height:140px}
+.sbx-code{border-right:1px solid var(--bdr)}
+.sbx-code textarea{width:100%;height:100%;min-height:140px;background:0 0;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;padding:12px 14px;resize:vertical;tab-size:4;white-space:pre}
+.sbx-out{padding:12px 14px;font-size:12px;line-height:1.65;color:var(--t2);overflow:auto;max-height:300px}
+.sbx-out .succ{color:var(--g)}.sbx-out .err{color:var(--r)}.sbx-out .inf{color:var(--b);font-style:italic}
+.nav-row{display:flex;gap:8px;margin-top:28px}
+.nav-btn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg3);color:var(--t2);font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg4);color:var(--t1)}
+.nav-btn.pri{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+/* Tabs */
+.tabs{display:flex;gap:4px}
+.tab{all:unset;cursor:pointer;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;color:var(--t2);transition:all .15s}
+.tab:hover{background:var(--bg4);color:var(--t1)}
+.tab.act{background:var(--gg);color:var(--g);font-weight:600}
+#robotView{display:none}
+/* Robot Grid */
+.robot-app{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 53px);overflow:hidden}
+.robot-left{display:flex;flex-direction:column;border-right:1px solid var(--bdr)}
+.robot-grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px;position:relative;overflow:hidden}
+.robot-grid{display:grid;gap:1px;background:var(--bdr);border:2px solid var(--bdr);border-radius:8px;overflow:hidden}
+.robot-cell{width:48px;height:48px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;transition:background .2s}
+.robot-cell.wall{background:#1a1a2e}
+.robot-cell.gem{background:var(--bg2)}
+.robot-cell.goal{background:rgba(34,197,94,.05)}
+.robot-cell.path{background:rgba(56,189,248,.04)}
+.robot-cell.visited{background:rgba(167,139,250,.06)}
+.robot-bot{position:absolute;font-size:28px;transition:all .25s ease;z-index:10;filter:drop-shadow(0 0 8px var(--gg))}
+.robot-info{padding:12px 20px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.robot-level-info{display:flex;align-items:center;gap:12px}
+.robot-level-badge{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600;font-size:11px}
+.robot-objective{color:var(--t2);font-size:11px;max-width:300px}
+/* Robot editor */
+.robot-right{display:flex;flex-direction:column;background:var(--bg)}
+.robot-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr)}
+.robot-toolbar-left{display:flex;align-items:center;gap:10px;font-size:12px}
+.robot-toolbar-left .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.robot-run{background:var(--g);color:var(--bg);border:none;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.robot-run:hover{filter:brightness(1.1)}
+.robot-run:disabled{opacity:.5;cursor:not-allowed}
+.robot-speed{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.robot-speed select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:3px 6px;border-radius:4px;font-family:inherit;font-size:11px}
+.robot-editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.robot-editor textarea{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;padding:16px;resize:none;tab-size:4;white-space:pre}
+.robot-console{border-top:1px solid var(--bdr);background:var(--bg2);min-height:100px;max-height:160px;overflow-y:auto;padding:10px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
+.robot-console .rc-ok{color:var(--g)}.robot-console .rc-err{color:var(--r)}.robot-console .rc-info{color:var(--b)}
+.robot-levels{display:flex;gap:4px;flex-wrap:wrap}
+.robot-lvl-btn{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t2);transition:all .15s}
+.robot-lvl-btn:hover{background:var(--bg4);color:var(--t1)}
+.robot-lvl-btn.cur{background:var(--gg);border-color:var(--gd);color:var(--g)}
+.robot-lvl-btn.beat{background:var(--g);color:var(--bg)}
+/* API ref panel */
+.robot-api{padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px;color:var(--t2);max-height:120px;overflow-y:auto}
+.robot-api code{background:var(--bg);padding:1px 5px;border-radius:3px;font-size:10.5px;color:var(--g);border:1px solid var(--bdr)}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sb{display:none}.lv{padding:20px}.sbx-body{grid-template-columns:1fr}.sbx-out{border-top:1px solid var(--bdr)}}
+
+</style></head><body>
+<header>
+<div class="logo"><div class="logo-icon" style="background:var(--g)">Lu</div><div class="logo-text">LUAU<span>.LAB</span></div></div>
+<div class="tabs"><button class="tab act" id="tab-learn" onclick="switchTab('learn')">📖 Learn</button><button class="tab" id="tab-robot" onclick="switchTab('robot')">🤖 Robot</button></div>
+<div class="hdr-r"><div class="pbar"><div class="pbar-f" id="pbar" style="width:0%"></div></div><span id="ptxt">0/30</span><div class="xp" id="xpb">0 XP</div></div>
+</header>
+<div id="learnView" class="app"><nav class="sb" id="sb"></nav><div class="main" id="main"></div></div>
+<div id="robotView" class="robot-app">
+<div class="robot-left">
+<div class="robot-grid-wrap"><div id="robotGrid" class="robot-grid"></div><div id="robotBot" class="robot-bot">🤖</div></div>
+<div class="robot-info">
+<div class="robot-level-info"><div class="robot-level-badge" id="rLevelBadge">Level 1</div><div class="robot-levels" id="rLevelBtns"></div></div>
+<div class="robot-objective" id="rObjective">Move the robot to the green goal.</div>
+</div>
+</div>
+<div class="robot-right">
+<div class="robot-toolbar">
+<div class="robot-toolbar-left"><span class="dot"></span><span>robot.luau</span></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="robot-speed"><span>Speed:</span><select id="rSpeed"><option value="300">Normal</option><option value="150">Fast</option><option value="50">Turbo</option><option value="600">Slow</option></select></div>
+<button class="robot-run" id="rRunBtn" onclick="robotRun()">▶ Run</button>
+<button class="robot-run" style="background:var(--bg3);color:var(--t2);border:1px solid var(--bdr)" onclick="robotReset()">↺ Reset</button>
+</div>
+</div>
+<div class="robot-api" id="rApiRef"></div>
+<div class="robot-editor"><textarea id="rCode" spellcheck="false" placeholder="-- Write Luau to control the robot..."></textarea></div>
+<div class="robot-console" id="rConsole"><span class="rc-info">Write Luau and press Run.</span></div>
+</div>
+</div>
+<script>
+const L=[
+{t:"Hello World",c:"Basics",desc:"<code>print()</code> sends output to the Output window in Roblox Studio.",
+vis:{title:"See it in action",ctrl:'<label>Message: <input type="text" id="v_msg" value="Hello, World!" oninput="uv(0)"></label>',
+fn:()=>{const m=E('v_msg').value;return`<div class="dm">print("${H(m)}")</div><div class="hl">${H(m)}</div><div style="margin-top:6px" class="dm">Shows in Output window (View → Output).</div>`}},
+code:'-- Comments start with --\nprint("Hello, World!")\nprint("Score:", 100)\nprint("Two " .. "strings " .. "joined")',
+extra:'<div class="tip"><strong>💡 Roblox:</strong> <code>print()</code> shows in Output. Use it for debugging everything.</div>'},
+
+{t:"Variables",c:"Basics",desc:"<code>local</code> creates a variable. ALWAYS use local — globals are slow and leak.",
+vis:{title:"Memory boxes",ctrl:'<label>name=<input type="text" id="v_n" value="Alex" oninput="uv(1)" style="width:80px"></label> <label>level=<input type="number" id="v_a" value="10" oninput="uv(1)" style="width:50px"></label> <label>score=<input type="number" id="v_s" value="100" oninput="uv(1)" style="width:55px"></label>',
+fn:()=>{const n=E('v_n').value,a=E('v_a').value,s=E('v_s').value;return`<div style="font-size:10px" class="dm">MEMORY:</div><div class="mem-boxes"><div class="mem-box on"><div class="mb-l">name</div><div class="mb-v">"${H(n)}"</div><div class="mb-t">string</div></div><div class="mem-box on"><div class="mb-l">level</div><div class="mb-v">${a}</div><div class="mb-t">number</div></div><div class="mem-box on"><div class="mb-l">score</div><div class="mb-v">${s}</div><div class="mb-t">number</div></div></div>`}},
+code:'local name = "Alex"\nlocal level = 10\nlocal isAlive = true\n\nprint(name, level, isAlive)\n\nlevel = 11\nprint("New level:", level)'},
+
+{t:"Data Types",c:"Basics",desc:"Luau has 8 types. Use <code>typeof()</code> to check.",
+vis:{title:"Type checker",ctrl:'<label>Value: <input type="text" id="v_tv" value="42" oninput="uv(2)" style="width:160px"></label>',
+fn:()=>{const v=E('v_tv').value.trim();let t,c,x;if(v==='true'||v==='false'){t='boolean';c='var(--p)';x='true or false';}else if(v==='nil'){t='nil';c='var(--t3)';x='Represents nothing.';}else if(/^-?\d+\.?\d*$/.test(v)){t='number';c='var(--y)';x='Integers and decimals are one type.';}else{t='string';c='var(--g)';x='Text in quotes.';}return`<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><span style="font-size:22px;font-weight:700;color:${c}">${H(v)}</span><span style="background:${c}22;border:1px solid ${c}44;padding:2px 10px;border-radius:12px;font-size:11px;color:${c}">${t}</span></div><div style="font-size:12px" class="dm">${x}</div>`}},
+code:'local text = "hello"\nlocal num = 42\nlocal pi = 3.14\nlocal alive = true\nlocal nothing = nil\n\nprint(typeof(text))\nprint(typeof(num))\nprint(typeof(alive))\nprint(typeof(nothing))',
+extra:'<div class="blk"><h3>All 8 types</h3><div class="cds">string   "hello"         number    42, 3.14\nboolean  true, false     nil       nil\ntable    {1, 2, 3}       function  function() end\nthread   coroutine       userdata  Roblox instances</div></div>'},
+
+{t:"Strings",c:"Basics",desc:"Join with <code>..</code> (not +). Interpolation uses backticks with {}.",
+vis:{title:"String slicer",ctrl:'<label>Text: <input type="text" id="v_str" value="Roblox" oninput="uv(3)" style="width:100px"></label> <label>Start: <input type="number" id="v_s1" value="1" oninput="uv(3)" style="width:45px"></label> <label>End: <input type="number" id="v_s2" value="3" oninput="uv(3)" style="width:45px"></label>',
+fn:()=>{const s=E('v_str').value,a=parseInt(E('v_s1').value)||1,b=parseInt(E('v_s2').value)||s.length;const sl=s.slice(a-1,b);return`<div class="arr-vis" style="margin-bottom:10px">${[...s].map((c,i)=>`<div class="arr-c ${(i+1)>=a&&(i+1)<=b?'sel':''}"><div class="idx">[${i+1}]</div>${H(c)}</div>`).join('')}</div><div><span class="dm">string.sub(text, ${a}, ${b})</span> → <span class="hl">"${H(sl)}"</span></div><div style="margin-top:4px;font-size:11px" class="dm">⚠️ Luau is 1-indexed! First char = [1].</div>`}},
+code:'local name = "Alex"\nlocal score = 9001\n\nprint("Name: " .. name)\nprint(`{name} scored {score}!`)\nprint(`Over 9000? {score > 9000}`)\n\nprint(string.upper("hello"))\nprint(string.len("hello"))\nprint(string.sub("Roblox", 1, 3))\nprint(string.rep("ha", 3))'},
+
+{t:"Numbers & Math",c:"Basics",desc:"One number type. Power uses <code>^</code> not **.",
+vis:{title:"Calculator",ctrl:'<input type="number" id="v_ma" value="10" oninput="uv(4)" style="width:55px"> <select id="v_mo" onchange="uv(4)"><option>+</option><option>-</option><option>*</option><option>/</option><option>//</option><option>%</option><option>^</option></select> <input type="number" id="v_mb" value="3" oninput="uv(4)" style="width:55px">',
+fn:()=>{const a=parseFloat(E('v_ma').value)||0,b=parseFloat(E('v_mb').value)||0,o=E('v_mo').value;let r,x;switch(o){case'+':r=a+b;x='Addition';break;case'-':r=a-b;x='Subtraction';break;case'*':r=a*b;x='Multiplication';break;case'/':r=b?a/b:'nan';x='Division';break;case'//':r=b?Math.floor(a/b):'nan';x='Floor division';break;case'%':r=b?a%b:'nan';x='Modulo';break;case'^':r=Math.pow(a,b);x='Power (^ not **)';break;}return`<div style="font-size:20px;font-weight:700;margin-bottom:4px">${a} ${o} ${b} = <span class="hl">${r}</span></div><div style="font-size:11px" class="dm">${x}</div>`}},
+code:'print(10 + 3)\nprint(10 / 3)\nprint(10 // 3)\nprint(10 % 3)\nprint(2 ^ 10)\n\nprint(math.abs(-42))\nprint(math.floor(3.7))\nprint(math.ceil(3.2))\nprint(math.random(1, 100))'},
+
+{t:"Type Conversion",c:"Basics",desc:"Convert with <code>tostring()</code> and <code>tonumber()</code>.",
+code:'local num = 42\nlocal str = "100"\n\nprint(tostring(num))\nprint(tonumber(str))\nprint(tonumber(str) + 50)\nprint(tonumber("hello"))\n\nprint("Score: " .. tostring(num))\nprint(`Score: {num}`)'},
+
+{t:"If / Elseif / Else",c:"Control Flow",desc:"Uses <code>then</code> and <code>end</code>. Not-equal is <code>~=</code>.",
+vis:{title:"Watch the flow",ctrl:'<label>score=<input type="range" id="v_sc" min="0" max="100" value="85" oninput="E(\'v_sv\').textContent=this.value;uv(6)"> <span id="v_sv">85</span></label>',
+fn:()=>{const s=parseInt(E('v_sc').value);const c=[{e:'score >= 90',m:s>=90,r:'S rank ⭐'},{e:'score >= 80',m:s>=80,r:'A rank'},{e:'score >= 70',m:s>=70,r:'B rank'},{e:'else',m:true,r:'Try again'}];let f=false;return`<div style="display:flex;flex-direction:column;gap:3px">${c.map((x,i)=>{const a=!f&&x.m;if(a)f=true;const p=x.e==='else'?'else':(i===0?'if':'elseif');return`<div style="padding:6px 10px;border-radius:5px;font-size:11px;border:1px solid ${a?'var(--gd)':'var(--bdr)'};background:${a?'var(--gg)':'var(--bg2)'}"><span class="dm">${p} ${x.e!=='else'?x.e+' then':''}</span>${a?`<span style="color:var(--g);font-weight:700"> → ${x.r}</span>`:`<span class="dm"> skipped</span>`}</div>`}).join('')}</div>`}},
+code:'local score = 85\n\nif score >= 90 then\n    print("S rank")\nelseif score >= 80 then\n    print("A rank")\nelseif score >= 70 then\n    print("B rank")\nelse\n    print("Try again")\nend\n\nlocal status = score >= 60 and "pass" or "fail"\nprint(status)'},
+
+{t:"While & Repeat",c:"Control Flow",desc:"<code>while..do..end</code> and <code>repeat..until</code> (runs at least once).",
+code:'local count = 0\nwhile count < 5 do\n    print(`count = {count}`)\n    count += 1\nend\n\nprint("---")\n\nlocal n = 1\nrepeat\n    print(`n = {n}`)\n    n *= 2\nuntil n > 50\nprint(`Final: {n}`)'},
+
+{t:"For Loops",c:"Control Flow",desc:"Numeric for is INCLUSIVE on both ends. <code>ipairs</code> for arrays, <code>pairs</code> for dicts.",
+vis:{title:"Loop visualizer",ctrl:'<label>for i = 1, <input type="number" id="v_rn" value="6" min="1" max="12" oninput="uv(8)" style="width:45px"> do</label>',
+fn:()=>{const n=Math.min(12,Math.max(1,parseInt(E('v_rn').value)||6));return`<div class="arr-vis" style="margin-bottom:8px">${Array.from({length:n},(_,i)=>`<div class="arr-c sel"><div class="idx">i=${i+1}</div>${i+1}</div>`).join('')}</div><div style="font-size:11px" class="dm">for i = 1, ${n} → runs ${n} times. BOTH ends included.</div>`}},
+code:'for i = 1, 5 do\n    print(`i = {i}`)\nend\n\nprint("---")\n\nfor i = 0, 10, 2 do\n    print(i)\nend\n\nprint("---")\n\nfor i = 5, 1, -1 do\n    print(`{i}...`)\nend\nprint("Go!")'},
+
+{t:"Break & Continue",c:"Control Flow",desc:"<code>continue</code> is Luau-only (not in standard Lua!).",
+code:'for i = 1, 100 do\n    if i > 5 then\n        break\n    end\n    print(i)\nend\n\nprint("---")\n\nfor i = 1, 10 do\n    if i % 2 == 0 then\n        continue\n    end\n    print(`{i} is odd`)\nend',
+extra:'<div class="tip"><strong>💡 Luau exclusive:</strong> <code>continue</code> doesn\'t exist in standard Lua 5.1.</div>'},
+
+{t:"Operators",c:"Control Flow",desc:"Logic uses words: <code>and</code>, <code>or</code>, <code>not</code>. Not-equal is <code>~=</code>.",
+code:'print(true and false)\nprint(true or false)\nprint(not true)\n\nlocal name = nil\nlocal display = name or "Unknown"\nprint(display)\n\nprint(10 == 10)\nprint(10 ~= 5)'},
+
+{t:"Tables (Arrays)",c:"Tables",desc:"Luau's ONLY data structure. Indices start at 1, not 0.",
+vis:{title:"Table visualizer",ctrl:'<button onclick="LO(\'push\')" style="background:var(--gg);border:1px solid var(--gd);color:var(--g)">insert</button> <button onclick="LO(\'pop\')" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">remove</button> <button onclick="LO(\'sort\')" style="background:var(--yd);border:1px solid rgba(250,204,21,.3);color:var(--y)">sort</button> <button onclick="LO(\'rst\')" style="background:var(--bg2);border:1px solid var(--bdr);color:var(--t2)">reset</button>',
+fn:()=>{if(!window._ld)window._ld=["A","B","C","D"];return`<div class="arr-vis">${window._ld.map((v,i)=>`<div class="arr-c sel"><div class="idx">[${i+1}]</div>${v}</div>`).join('')}</div><div style="margin-top:6px;font-size:11px" class="dm">#table = ${window._ld.length} — 1-indexed!</div>`}},
+code:'local fruits = {"apple", "banana", "cherry"}\n\nprint(fruits[1])\nprint(fruits[#fruits])\nprint(#fruits)\n\ntable.insert(fruits, "date")\ntable.remove(fruits, 2)\n\nfor i, fruit in ipairs(fruits) do\n    print(`{i}: {fruit}`)\nend'},
+
+{t:"Tables (Dicts)",c:"Tables",desc:"String keys for key-value data. Same table type, different usage.",
+vis:{title:"Dict explorer",ctrl:'<label>key:<input type="text" id="v_dk" value="hp" style="width:50px"></label> <label>val:<input type="text" id="v_dv" value="100" style="width:50px"></label> <button onclick="DO(\'set\')" style="background:var(--gg);border:1px solid var(--gd);color:var(--g)">set</button> <button onclick="DO(\'del\')" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">del</button> <button onclick="DO(\'rst\')" style="background:var(--bg2);border:1px solid var(--bdr);color:var(--t2)">reset</button>',
+fn:()=>{if(!window._dd)window._dd={name:"Alex",level:10,hp:100};return`<div class="mem-boxes">${Object.entries(window._dd).map(([k,v])=>`<div class="mem-box on"><div class="mb-l">${H(k)}</div><div class="mb-v">${H(String(v))}</div></div>`).join('')}</div>`}},
+code:'local player = {\n    name = "Hero",\n    hp = 100,\n    level = 1\n}\n\nprint(player.name)\nprint(player["hp"])\n\nplayer.xp = 500\n\nfor key, val in pairs(player) do\n    print(`{key}: {val}`)\nend'},
+
+{t:"Table Methods",c:"Tables",desc:"insert, remove, sort, find (Luau), clone (Luau), freeze (Luau).",
+code:'local nums = {5, 2, 8, 1, 9, 3}\n\ntable.sort(nums)\nprint(table.concat(nums, ", "))\n\nlocal idx = table.find(nums, 8)\nprint(`8 at index {idx}`)\n\nlocal copy = table.clone(nums)\ntable.insert(copy, 99)\nprint("Original:", #nums)\nprint("Copy:", #copy)',
+extra:'<div class="tip"><strong>💡 Luau extras:</strong> <code>table.find</code>, <code>table.clone</code>, <code>table.freeze</code> are Luau-only.</div>'},
+
+{t:"Nested Tables",c:"Tables",desc:"Tables inside tables. The foundation of game data.",
+code:'local inv = {\n    {name="Sword", dmg=25, rarity="Common"},\n    {name="Shield", dmg=0, rarity="Rare"},\n    {name="Potion", heal=50, rarity="Common"}\n}\n\nfor i, item in ipairs(inv) do\n    print(`{i}. {item.name} ({item.rarity})`)\nend\n\nfor _, item in ipairs(inv) do\n    if item.rarity == "Rare" then\n        print(`RARE: {item.name}`)\n    end\nend'},
+
+{t:"Functions",c:"Functions",desc:"Always use <code>local function</code>. Default params use <code>or</code>.",
+vis:{title:"Function flow",ctrl:'<label>base=<input type="number" id="v_fd" value="50" oninput="uv(16)" style="width:55px"></label> <label>armor=<input type="number" id="v_fa" value="20" oninput="uv(16)" style="width:55px"></label>',
+fn:()=>{const d=parseInt(E('v_fd').value)||0,a=parseInt(E('v_fa').value)||0,r=Math.max(1,d-a);return`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="mem-box"><div class="mb-l">INPUT</div><div class="mb-v">${d}, ${a}</div></div><span class="dm" style="font-size:16px">→</span><div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:6px;padding:8px 12px;font-size:11px"><span class="dm">math.max(1, ${d}-${a}) = </span><span class="hl">${r}</span></div><span class="dm" style="font-size:16px">→</span><div class="mem-box on"><div class="mb-l">RETURN</div><div class="mb-v">${r}</div></div></div>`}},
+code:'local function calcDamage(base, armor)\n    return math.max(1, base - armor)\nend\n\nlocal function greet(name, greeting)\n    greeting = greeting or "Hello"\n    return `{greeting}, {name}!`\nend\n\nprint(calcDamage(50, 20))\nprint(calcDamage(10, 50))\nprint(greet("Hero"))\nprint(greet("Hero", "Hey"))'},
+
+{t:"Multiple Returns",c:"Functions",desc:"Return multiple values — unique to Lua/Luau.",
+code:'local function getStats()\n    return 100, 50, 25\nend\n\nlocal hp, mp, atk = getStats()\nprint(`HP:{hp} MP:{mp} ATK:{atk}`)\n\nlocal function sum(...)\n    local total = 0\n    for _, v in ipairs({...}) do\n        total += v\n    end\n    return total\nend\n\nprint(sum(1, 2, 3, 4, 5))'},
+
+{t:"Closures",c:"Functions",desc:"Functions capture outer variables. Create private state.",
+code:'local function makeCounter(start)\n    local count = start or 0\n    return {\n        inc = function()\n            count += 1\n            return count\n        end,\n        get = function()\n            return count\n        end\n    }\nend\n\nlocal c = makeCounter(0)\nprint(c.inc())\nprint(c.inc())\nprint(c.inc())\nprint(c.get())'},
+
+{t:"Callbacks",c:"Functions",desc:"Functions as arguments. The core Roblox event pattern.",
+code:'local function forEach(tbl, fn)\n    for i, v in ipairs(tbl) do\n        fn(v, i)\n    end\nend\n\nlocal names = {"Hero", "Villain", "NPC"}\nforEach(names, function(name, i)\n    print(`{i}. {name}`)\nend)\n\nlocal function filter(tbl, test)\n    local result = {}\n    for _, v in ipairs(tbl) do\n        if test(v) then\n            table.insert(result, v)\n        end\n    end\n    return result\nend\n\nlocal nums = {1,2,3,4,5,6,7,8}\nlocal evens = filter(nums, function(n) return n % 2 == 0 end)\nprint(table.concat(evens, ", "))',
+extra:'<div class="tip"><strong>💡 Roblox pattern:</strong> This is exactly how <code>:Connect(function() end)</code> works.</div>'},
+
+{t:"Type Annotations",c:"Functions",desc:"Optional types for autocomplete. Not enforced at runtime.",
+code:'local function add(a: number, b: number): number\n    return a + b\nend\n\nlocal name: string = "Hero"\nlocal score: number = 100\n\nprint(add(10, 20))\nprint(`{name}: {score}`)'},
+
+{t:"OOP: Metatables",c:"OOP",desc:"Classes use metatables + __index. THE standard Roblox OOP pattern.",
+vis:{title:"Object inspector",ctrl:'<label>name:<input type="text" id="v_pn" value="Hero" oninput="uv(21)" style="width:70px"></label> <label>hp:<input type="number" id="v_ph" value="100" oninput="uv(21)" style="width:55px"></label> <button onclick="E(\'v_ph\').value=Math.max(0,parseInt(E(\'v_ph\').value)-25);uv(21)" style="background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);color:var(--r)">:takeDamage(25)</button>',
+fn:()=>{const n=E('v_pn').value,hp=parseInt(E('v_ph').value)||0,alive=hp>0;return`<div style="border:1px solid ${alive?'var(--gd)':'var(--r)'};border-radius:8px;padding:12px;background:${alive?'var(--gg)':'rgba(248,113,113,.08)'}"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" class="dm">Player Instance</div><div class="mem-boxes"><div class="mem-box"><div class="mb-l">self.name</div><div class="mb-v">"${H(n)}"</div></div><div class="mem-box"><div class="mb-l">self.hp</div><div class="mb-v" style="color:${hp>50?'var(--g)':hp>20?'var(--y)':'var(--r)'}">${hp}</div></div><div class="mem-box"><div class="mb-l">alive</div><div class="mb-v" style="color:${alive?'var(--g)':'var(--r)'}">${alive}</div></div></div></div>`}},
+code:'local Player = {}\nPlayer.__index = Player\n\nfunction Player.new(name, hp)\n    local self = setmetatable({}, Player)\n    self.name = name\n    self.hp = hp or 100\n    return self\nend\n\nfunction Player:takeDamage(amount)\n    self.hp = math.max(0, self.hp - amount)\n    print(`{self.name} took {amount}! HP: {self.hp}`)\nend\n\nlocal p = Player.new("Hero", 100)\np:takeDamage(30)\np:takeDamage(80)\nprint(`{p.name}: {p.hp}hp`)'},
+
+{t:"Inheritance",c:"OOP",desc:"Chain metatables for inheritance. Child → Parent lookup.",
+code:'local Entity = {}\nEntity.__index = Entity\n\nfunction Entity.new(name, hp)\n    return setmetatable({name=name, hp=hp}, Entity)\nend\n\nfunction Entity:info()\n    return `{self.name} ({self.hp}hp)`\nend\n\nlocal Player = setmetatable({}, {__index = Entity})\nPlayer.__index = Player\n\nfunction Player.new(name, hp, xp)\n    local self = Entity.new(name, hp)\n    setmetatable(self, Player)\n    self.xp = xp or 0\n    return self\nend\n\nfunction Player:info()\n    return `{self.name} ({self.hp}hp, {self.xp}xp)`\nend\n\nlocal p = Player.new("Hero", 100, 50)\nprint(p:info())'},
+
+{t:"Metamethods",c:"OOP",desc:"Customize how tables work with operators and builtins.",
+code:'local Vec2 = {}\nVec2.__index = Vec2\n\nfunction Vec2.new(x, y)\n    return setmetatable({x=x, y=y}, Vec2)\nend\n\nfunction Vec2:magnitude()\n    return math.sqrt(self.x ^ 2 + self.y ^ 2)\nend\n\nlocal a = Vec2.new(3, 4)\nprint(`a = ({a.x}, {a.y})`)\nprint(`|a| = {a:magnitude()}`)',
+extra:'<div class="blk"><h3>Common metamethods</h3><div class="cds">__index     method lookup\n__add +     __sub -     __mul *     __div /\n__eq ==     __lt <      __le <=\n__tostring  tostring()  __len  # operator\n__call      table() as function</div></div>'},
+
+{t:"Modules",c:"OOP",desc:"ModuleScripts return a table. Load with <code>require()</code>.",
+code:'local Weapons = {}\n\nfunction Weapons.create(name, damage)\n    return {\n        name = name,\n        damage = damage,\n    }\nend\n\nfunction Weapons.list()\n    return {"Sword", "Axe", "Bow"}\nend\n\nlocal sword = Weapons.create("Iron Sword", 25)\nprint(`{sword.name}: {sword.damage} dmg`)\nprint(table.concat(Weapons.list(), ", "))',
+extra:'<div class="tip"><strong>💡</strong> ModuleScripts go in ReplicatedStorage (shared) or ServerScriptService (server-only).</div>'},
+
+{t:"String Patterns",c:"Advanced",desc:"Luau patterns (not regex). Different syntax but powerful.",
+code:'local text = "Score: 42, Lives: 3"\n\nlocal score = string.match(text, "Score: (%d+)")\nprint(`Score = {score}`)\n\nfor num in string.gmatch(text, "%d+") do\n    print(`Found: {num}`)\nend\n\nlocal cleaned = string.gsub("Hello World", "%u", "?")\nprint(cleaned)',
+extra:'<div class="blk"><h3>Pattern cheat sheet</h3><div class="cds">%d digit    %a letter   %w alphanum\n%s space    %l lower    %u upper\n.  any      +  one+     *  zero+\n-  lazy     ?  optional () capture</div></div>'},
+
+{t:"Error Handling",c:"Advanced",desc:"<code>pcall()</code> catches errors without crashing. Use in production.",
+code:'local ok, result = pcall(function()\n    return 10 / 0\nend)\nprint(ok, result)\n\nlocal ok2, err = pcall(function()\n    error("Something broke!")\nend)\nprint(ok2, err)'},
+
+{t:"Roblox Services",c:"Roblox",desc:"Core services you'll use in every game.",
+code:'print("=== Architecture ===")\nprint("Server: ServerScriptService, ServerStorage")\nprint("Client: StarterPlayerScripts, StarterGui")\nprint("Shared: ReplicatedStorage, Workspace")\nprint("")\nprint("=== Services ===")\nprint("Players, TweenService, UserInputService")\nprint("RunService, DataStoreService")\nprint("ReplicatedStorage, ServerStorage")',
+extra:'<div class="blk"><h3>Getting services</h3><div class="cds">local Players = game:GetService("Players")\nlocal RS = game:GetService("ReplicatedStorage")\nlocal TS = game:GetService("TweenService")</div></div>'},
+
+{t:"Roblox Patterns",c:"Roblox",desc:"Events, remotes, and the patterns used in every game.",
+code:'local gameState = {\n    players = {},\n    round = 1,\n    timeLeft = 60,\n    status = "waiting"\n}\n\nprint(`Round {gameState.round}`)\nprint(`Status: {gameState.status}`)\nprint(`Time: {gameState.timeLeft}s`)\n\nprint("")\nprint("=== Key Patterns ===")\nprint("Events: part.Touched:Connect(fn)")\nprint("Remotes: remote:FireServer(data)")\nprint("Modules: require(path.Module)")',
+extra:'<div class="tip"><strong>💡 Golden rules:</strong> Never trust the client. Validate on server. Use RemoteEvents for client→server.</div>'}
+];
+// ═══ HELPERS ═══
+const E=id=>document.getElementById(id);
+const H=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let ci=0,done=new Set(),xp=0;
+window._ld=["A","B","C","D"];window._dd={name:"Alex",level:10,hp:100};
+const vdFns={};
+function uv(i){const fn=vdFns[i];const el=document.getElementById('vdo_'+i);if(fn&&el)el.innerHTML=fn();}
+function LO(op){switch(op){case'push':_ld.push(String.fromCharCode(65+_ld.length));break;case'pop':if(_ld.length)_ld.pop();break;case'sort':_ld.sort();break;case'rev':_ld.reverse();break;case'rst':window._ld=["A","B","C","D"];}uv(11);}
+function DO(op){switch(op){case'set':_dd[E('v_dk').value]=isNaN(E('v_dv').value)?E('v_dv').value:Number(E('v_dv').value);break;case'del':delete _dd[E('v_dk').value];break;case'rst':window._dd={name:"Alex",level:10,hp:100};}uv(14);}
+
+// ═══ RENDER ═══
+function updH(){E('pbar').style.width=(done.size/L.length*100)+'%';E('ptxt').textContent=done.size+'/'+L.length;E('xpb').textContent=xp+' XP';}
+function rSB(){let cat='',h='';L.forEach((l,i)=>{if(l.c!==cat){cat=l.c;h+=`<div class="sb-sec">${cat}</div>`;}h+=`<div class="sb-i ${i===ci?'act':''} ${done.has(i)?'done':''}" onclick="go(${i})"><div class="si-n">${done.has(i)?'✓':(i+1)}</div><span>${l.t}</span></div>`;});E('sb').innerHTML=h;}
+function go(i){
+  ci=i;rSB();const l=L[i];
+  let h=`<div class="lv"><div class="l-badge">Lesson ${String(i+1).padStart(2,'0')}</div><h1 class="l-title">${l.t}</h1><p class="l-desc">${l.desc}</p>`;
+  // Visual demo
+  if(l.vis){vdFns[i]=l.vis.fn;h+=`<div class="vd"><h3>👁 ${l.vis.title}</h3><div class="vd-ctrl">${l.vis.ctrl}</div><div class="vd-out" id="vdo_${i}"></div></div>`;}
+  // Extra content before sandbox
+  if(l.extra) h+=l.extra;
+  // Sandbox
+  h+=`<div class="sbx"><div class="sbx-h"><div class="sbx-lbl">Interactive Sandbox</div><button class="sbx-run" onclick="run(${i})">▶ Run</button></div><div class="sbx-body"><div class="sbx-code"><textarea id="sc_${i}" spellcheck="false">${H(l.code)}</textarea></div><div class="sbx-out" id="so_${i}"><span class="inf">Press Run or Ctrl+Enter</span></div></div></div>`;
+  // Nav
+  h+=`<div class="nav-row">${i>0?`<button class="nav-btn" onclick="go(${i-1})">← Previous</button>`:'<div></div>'}${i<L.length-1?`<button class="nav-btn pri" onclick="go(${i+1})">Next →</button>`:`<button class="nav-btn pri" onclick="alert('🎉 All 40 lessons complete!')">🎉 Finish!</button>`}</div></div>`;
+  E('main').innerHTML=h;E('main').scrollTop=0;
+  // Init visual demo
+  if(l.vis)setTimeout(()=>uv(i),20);
+  // Tab support in textareas
+  const ta=E('sc_'+i);if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,end=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(end);ta.selectionStart=ta.selectionEnd=s+4;}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(i);}if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind.length+ext.length;}});}
+}
+
+
+// ═══ LUAU INTERPRETER ═══
+function run(i){const code=E('sc_'+i).value;const out=E('so_'+i);try{const r=luaRun(code);out.innerHTML=r.map(l=>`<div class="${l.t==='e'?'err':'succ'}">${H(l.v)}</div>`).join('')||'<span class="inf">No output</span>';if(r.length>0&&!r.some(l=>l.t==='e')){if(!done.has(ci)){done.add(ci);xp+=25;updH();rSB();}}}catch(e){out.innerHTML=`<div class="err">Error: ${H(e.message)}</div>`;}}
+function luaRun(code){
+const O=[],V={},F={};
+function ss(s){const r=[];let d=0,c='',q=0;for(let i=0;i<s.length;i++){const ch=s[i];if(q){c+=ch;if((q===1&&ch==='"')||(q===2&&ch==="'")||(q===3&&ch==='`'))q=0;continue;}if(ch==='"'){q=1;c+=ch;continue;}if(ch==="'"){q=2;c+=ch;continue;}if(ch==='`'){q=3;c+=ch;continue;}if('({'.includes(ch))d++;if(')}'.includes(ch))d--;if(ch===','&&d===0){r.push(c.trim());c='';}else c+=ch;}if(c.trim())r.push(c.trim());return r;}
+function fmt(v){if(v===null||v===undefined)return'nil';if(v===true)return'true';if(v===false)return'false';if(Array.isArray(v))return'{'+v.map(x=>typeof x==='string'?'"'+x+'"':fmt(x)).join(', ')+'}';if(typeof v==='object'){const e=Object.entries(v).filter(([k])=>!k.startsWith('_'));return'{'+e.map(([k,x])=>k+'='+fmt(x)).join(', ')+'}';}return String(v);}
+function inQ(s,i){let q=0,d=0;for(let j=0;j<i;j++){if(!q&&'({'.includes(s[j]))d++;if(!q&&')}'.includes(s[j]))d--;if(s[j]==='"'&&q!==2&&q!==3)q=q===1?0:1;if(s[j]==="'"&&q!==1&&q!==3)q=q===2?0:2;if(s[j]==='`'&&q!==1&&q!==2)q=q===3?0:3;}return q>0||d>0;}
+function ev(expr){
+  expr=expr.trim();if(!expr||expr.startsWith('--'))return null;
+  if(expr.startsWith('`')&&expr.endsWith('`'))return expr.slice(1,-1).replace(/\{([^}]+)\}/g,(_,e)=>{const v=ev(e);return v===null?'nil':v===true?'true':v===false?'false':String(v);});
+  if((expr[0]==='"'&&expr[expr.length-1]==='"')||(expr[0]==="'"&&expr[expr.length-1]==="'"))return expr.slice(1,-1).replace(/\\n/g,'\n').replace(/\\t/g,'\t');
+  if(expr==='true')return true;if(expr==='false')return false;if(expr==='nil')return null;
+  if(!isNaN(expr)&&expr!=='')return Number(expr);
+  if(expr.startsWith('not '))return!ev(expr.slice(4));
+  for(let j=expr.length-1;j>=4;j--){if(expr.slice(j-3,j+1)===' or '&&!inQ(expr,j-3)){const l=ev(expr.slice(0,j-3));return l?l:ev(expr.slice(j+1));}}
+  for(let j=expr.length-1;j>=5;j--){if(expr.slice(j-4,j+1)===' and '&&!inQ(expr,j-4)){const l=ev(expr.slice(0,j-4));return l?ev(expr.slice(j+1)):l;}}
+  for(let j=1;j<expr.length-1;j++){if(expr[j]==='.'&&expr[j+1]==='.'&&expr[j-1]!=='.'&&expr[j+2]!=='.'&&!inQ(expr,j))return String(ev(expr.slice(0,j))??'nil')+String(ev(expr.slice(j+2))??'nil');}
+  for(const op of['~=','==','>=','<=','>','<']){for(let j=0;j<=expr.length-op.length;j++){if(expr.slice(j,j+op.length)===op&&!inQ(expr,j)){const l=ev(expr.slice(0,j)),r=ev(expr.slice(j+op.length));switch(op){case'~=':return l!=r;case'==':return l==r;case'>=':return l>=r;case'<=':return l<=r;case'>':return l>r;case'<':return l<r;}}}}
+  for(let j=expr.length-1;j>0;j--){if((expr[j]==='+'||expr[j]==='-')&&!inQ(expr,j)&&!'(,={[ '.includes(expr[j-1])){return expr[j]==='+'?ev(expr.slice(0,j))+ev(expr.slice(j+1)):ev(expr.slice(0,j))-ev(expr.slice(j+1));}}
+  for(let j=0;j<expr.length-1;j++){if(expr[j]==='/'&&expr[j+1]==='/'&&!inQ(expr,j))return Math.floor(ev(expr.slice(0,j))/ev(expr.slice(j+2)));}
+  for(let j=expr.length-1;j>0;j--){if('*/%'.includes(expr[j])&&!inQ(expr,j)&&(j+1>=expr.length||expr[j+1]!=='/')){const l=ev(expr.slice(0,j)),r=ev(expr.slice(j+1));return expr[j]==='*'?l*r:expr[j]==='/'?l/r:l%r;}}
+  for(let j=expr.length-1;j>0;j--){if(expr[j]==='^'&&!inQ(expr,j))return Math.pow(ev(expr.slice(0,j)),ev(expr.slice(j+1)));}
+  if(expr[0]==='#'){const v=ev(expr.slice(1));return Array.isArray(v)?v.length:typeof v==='string'?v.length:typeof v==='object'?Object.keys(v).filter(k=>!k.startsWith('_')).length:0;}
+  if(expr[0]==='{'&&expr[expr.length-1]==='}'){const inner=expr.slice(1,-1).trim();if(!inner)return[];const items=ss(inner);let isA=true;const obj={},arr=[];for(const it of items){const m=it.match(/^(\w+)\s*=\s*(.+)$/);if(m){isA=false;obj[m[1]]=ev(m[2]);}else arr.push(ev(it));}return isA?arr:obj;}
+  if(expr[0]==='('&&expr[expr.length-1]===')')return ev(expr.slice(1,-1));
+  const mc=expr.match(/^(.+):([\w]+)\((.*)\)$/s);if(mc){const obj=ev(mc[1]),m=mc[2],args=mc[3].trim()?ss(mc[3]).map(a=>ev(a)):[];if(obj&&typeof obj==='object'&&typeof obj[m]==='function')return obj[m](obj,...args);return null;}
+  const fc=expr.match(/^([\w.]+)\(([\s\S]*)\)$/);if(fc)return callFn(fc[1],fc[2]);
+  if(expr.includes('.')){const p=expr.lastIndexOf('.');if(!inQ(expr,p)){const obj=ev(expr.slice(0,p)),key=expr.slice(p+1);if(key==='pi'&&expr.slice(0,p)==='math')return Math.PI;if(obj&&typeof obj==='object')return obj[key];return null;}}
+  const ia=expr.match(/^(.+)\[(.+)\]$/);if(ia){const obj=ev(ia[1]),key=ev(ia[2]);if(Array.isArray(obj))return obj[key-1];if(typeof obj==='object')return obj[key];if(typeof obj==='string')return obj[key-1];return null;}
+  if(V[expr]!==undefined)return V[expr];return null;
+}
+function callFn(fn,argsStr){
+  const args=argsStr.trim()?ss(argsStr).map(a=>ev(a)):[];
+  switch(fn){
+    case'print':O.push({t:'o',v:args.map(a=>a===null?'nil':a===true?'true':a===false?'false':typeof a==='object'?fmt(a):String(a)).join('\t')});return null;
+    case'tostring':return args[0]===null?'nil':fmt(args[0]);
+    case'tonumber':return typeof args[0]==='number'?args[0]:isNaN(Number(args[0]))?null:Number(args[0]);
+    case'typeof':case'type':{const v=args[0];if(v===null)return'nil';if(typeof v==='boolean')return'boolean';if(typeof v==='number')return'number';if(typeof v==='string')return'string';return'table';}
+    case'setmetatable':if(args[1]&&typeof args[0]==='object')Object.assign(args[0],args[1]);return args[0];
+    case'ipairs':return Array.isArray(args[0])?args[0].map((v,i)=>[i+1,v]):[];
+    case'pairs':{const t=args[0];if(Array.isArray(t))return t.map((v,i)=>[i+1,v]);if(typeof t==='object')return Object.entries(t).filter(([k])=>!k.startsWith('_'));return[];}
+    case'error':throw new Error(String(args[0]));
+    case'pcall':{try{if(F['_pcall_fn']){const r2=runBlock(F['_pcall_fn'].b);return[true,r2&&r2.__ret?r2.v:null];}return[true,null];}catch(e){return[false,e.message];}}
+    case'math.abs':return Math.abs(args[0]);case'math.floor':return Math.floor(args[0]);case'math.ceil':return Math.ceil(args[0]);
+    case'math.max':return Math.max(...args);case'math.min':return Math.min(...args);
+    case'math.sqrt':return Math.sqrt(args[0]);case'math.random':return args.length>=2?Math.floor(Math.random()*(args[1]-args[0]+1))+args[0]:Math.random();
+    case'string.upper':return String(args[0]).toUpperCase();case'string.lower':return String(args[0]).toLowerCase();
+    case'string.len':return String(args[0]).length;case'string.rep':return String(args[0]).repeat(args[1]);
+    case'string.sub':return String(args[0]).slice((args[1]||1)-1,args[2]||undefined);
+    case'string.find':{const i=String(args[0]).indexOf(String(args[1]));return i>-1?i+1:null;}
+    case'string.match':{try{const re=new RegExp(String(args[1]).replace(/%d/g,'(\\d)').replace(/%a/g,'([a-zA-Z])').replace(/%w/g,'(\\w)').replace(/%s/g,'(\\s)').replace(/%u/g,'([A-Z])').replace(/%l/g,'([a-z])').replace(/%\+/g,'+'));const m=String(args[0]).match(re);return m?(m[1]||m[0]):null;}catch(e){return null;}}
+    case'string.gmatch':{try{const re=new RegExp(String(args[1]).replace(/%d/g,'\\d').replace(/%a/g,'[a-zA-Z]').replace(/%w/g,'\\w').replace(/%s/g,'\\s').replace(/%u/g,'[A-Z]').replace(/%l/g,'[a-z]'),'g');const r=[];let m;while(m=re.exec(String(args[0])))r.push(m[0]);return r;}catch(e){return[];}}
+    case'string.gsub':{try{return String(args[0]).replace(new RegExp(String(args[1]).replace(/%u/g,'[A-Z]').replace(/%d/g,'\\d').replace(/%a/g,'[a-zA-Z]'),'g'),String(args[2]));}catch(e){return args[0];}}
+    case'table.insert':if(args.length===3&&Array.isArray(args[0]))args[0].splice(args[1]-1,0,args[2]);else if(Array.isArray(args[0]))args[0].push(args[1]);return null;
+    case'table.remove':if(Array.isArray(args[0]))return args[0].splice((args[1]||args[0].length)-1,1)[0];return null;
+    case'table.sort':if(Array.isArray(args[0]))args[0].sort((a,b)=>a<b?-1:a>b?1:0);return null;
+    case'table.concat':return(args[0]||[]).join(args[1]||'');
+    case'table.find':if(Array.isArray(args[0])){const i=args[0].indexOf(args[1]);return i>-1?i+1:null;}return null;
+    case'table.clone':return Array.isArray(args[0])?[...args[0]]:{...args[0]};
+    case'table.freeze':return args[0];
+  }
+  if(F[fn]){const f=F[fn];const sv={...V};if(f.p)f.p.forEach((p,j)=>V[p]=args[j]!==undefined?args[j]:null);const r=runBlock(f.b);Object.assign(V,sv);return r&&r.__ret?r.v:null;}
+  return null;
+}
+function assign(t,v){const dm=t.match(/^(.+)\.(\w+)$/);if(dm){const o=ev(dm[1]);if(o&&typeof o==='object'){o[dm[2]]=v;return;}}const im=t.match(/^(.+)\[(.+)\]$/);if(im){const o=ev(im[1]),k=ev(im[2]);if(Array.isArray(o))o[k-1]=v;else if(typeof o==='object')o[k]=v;return;}V[t]=v;}
+function runBlock(block){const bl=typeof block==='string'?block.split('\n'):block;let j=0;while(j<bl.length){const line=(bl[j]||'').trim();if(!line||line.startsWith('--')){j++;continue;}if(line.startsWith('return ')){const vals=ss(line.slice(7)).map(e=>ev(e));return{__ret:true,v:vals.length===1?vals[0]:vals};}if(line==='return')return{__ret:true,v:null};if(line==='break')return{__brk:true};if(line==='continue')return{__cont:true};if(line==='end'||line.startsWith('until ')){j++;continue;}
+const lf=line.match(/^local\s+function\s+(\w+)\((.*?)\)$/);if(lf){j++;const body=[];let d=1;while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/\b(function|if|for|while|repeat)\b/)&&(l.match(/\b(then|do)\s*$/)||l.match(/^function\s/)))d++;if(l==='end')d--;if(d>0)body.push(bl[j]);j++;}F[lf[1]]={p:lf[2]?lf[2].split(',').map(s=>s.trim().split(':')[0].trim()).filter(Boolean):[],b:body};V[lf[1]]=F[lf[1]];continue;}
+const fd=line.match(/^function\s+([\w.:]+)\((.*?)\)$/);if(fd){j++;const body=[];let d=1;while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/\b(function|if|for|while|repeat)\b/)&&(l.match(/\b(then|do)\s*$/)||l.match(/^function\s/)))d++;if(l==='end')d--;if(d>0)body.push(bl[j]);j++;}const ps=fd[2]?fd[2].split(',').map(s=>s.trim().split(':')[0].trim()).filter(Boolean):[];if(fd[1].includes(':')){const[cls,mth]=fd[1].split(':');if(!V[cls])V[cls]={};V[cls][mth]=function(self,...a){const sv={...V};V['self']=self;ps.forEach((p,i)=>V[p]=a[i]);const r=runBlock(body);Object.assign(V,sv);return r&&r.__ret?r.v:null;};}else if(fd[1].includes('.')){const[cls,mth]=fd[1].split('.');if(!V[cls])V[cls]={};F[fd[1]]={p:ps,b:body};V[cls][mth]=function(...a){const sv={...V};ps.forEach((p,i)=>V[p]=a[i]);const r=runBlock(body);Object.assign(V,sv);return r&&r.__ret?r.v:null;};}else F[fd[1]]={p:ps,b:body};continue;}
+const ifa=line.match(/^local\s+(\w+)\s*=\s*function\((.*?)\)$/);if(ifa){j++;const body=[];let d=1;while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/\bfunction\b/))d++;if(l==='end')d--;if(d>0)body.push(bl[j]);j++;}F[ifa[1]]={p:ifa[2]?ifa[2].split(',').map(s=>s.trim()):[],b:body};V[ifa[1]]=F[ifa[1]];continue;}
+const ifm=line.match(/^if\s+(.+)\s+then$/);if(ifm){j++;const ib=[],eifs=[],eb=[];let d=1,sec='if';while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/^(if|for|while|repeat)\b/)&&l.match(/\b(then|do)$/))d++;if(l==='end')d--;if(d===1&&l.match(/^elseif\s+(.+)\s+then$/)){eifs.push({c:l.match(/^elseif\s+(.+)\s+then$/)[1],b:[]});sec='ei';j++;continue;}if(d===1&&l==='else'){sec='el';j++;continue;}if(d>0){if(sec==='if')ib.push(bl[j]);else if(sec==='ei')eifs[eifs.length-1].b.push(bl[j]);else eb.push(bl[j]);}j++;}let ran=false;if(ev(ifm[1])){const r=runBlock(ib);if(r)return r;ran=true;}if(!ran)for(const e of eifs){if(ev(e.c)){const r=runBlock(e.b);if(r)return r;ran=true;break;}}if(!ran&&eb.length){const r=runBlock(eb);if(r)return r;}continue;}
+const fnm=line.match(/^for\s+(\w+)\s*=\s*(.+?),\s*(.+?)(?:,\s*(.+?))?\s+do$/);if(fnm){j++;const body=[];let d=1;while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/^(for|while|repeat|if)\b/)&&l.match(/\b(do|then)$/))d++;if(l==='end')d--;if(d>0)body.push(bl[j]);j++;}for(let k=ev(fnm[2]),stop=ev(fnm[3]),step=fnm[4]?ev(fnm[4]):1;step>0?k<=stop:k>=stop;k+=step){V[fnm[1]]=k;const r=runBlock(body);if(r&&r.__brk)break;if(r&&r.__cont)continue;if(r&&r.__ret)return r;}continue;}
+const fgm=line.match(/^for\s+(.+?)\s+in\s+(.+?)\s+do$/);if(fgm){j++;const body=[];let d=1;while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/^(for|while|repeat|if)\b/)&&l.match(/\b(do|then)$/))d++;if(l==='end')d--;if(d>0)body.push(bl[j]);j++;}const vars=fgm[1].split(',').map(s=>s.trim());const iter=ev(fgm[2]);if(Array.isArray(iter))for(const item of iter){if(Array.isArray(item))vars.forEach((v,i)=>V[v]=item[i]);else V[vars[0]]=item;const r=runBlock(body);if(r&&r.__brk)break;if(r&&r.__cont)continue;if(r&&r.__ret)return r;}continue;}
+const wm=line.match(/^while\s+(.+)\s+do$/);if(wm){j++;const body=[];let d=1;while(j<bl.length&&d>0){const l=(bl[j]||'').trim();if(l.match(/^(for|while|repeat|if)\b/)&&l.match(/\b(do|then)$/))d++;if(l==='end')d--;if(d>0)body.push(bl[j]);j++;}let s=0;while(ev(wm[1])&&s++<5000){const r=runBlock(body);if(r&&r.__brk)break;if(r&&r.__ret)return r;}continue;}
+if(line==='repeat'){j++;const body=[];while(j<bl.length){const l=(bl[j]||'').trim();if(l.startsWith('until '))break;body.push(bl[j]);j++;}const uc=bl[j]?(bl[j]).trim().replace(/^until\s+/,''):'true';j++;let s=0;do{const r=runBlock(body);if(r&&r.__brk)break;if(r&&r.__ret)return r;}while(!ev(uc)&&s++<5000);continue;}
+const aug=line.match(/^([\w.\[\]"']+)\s*(\+=|-=|\*=|\/=|%=|\.\.=)\s*(.+)$/);if(aug){const cur=ev(aug[1]),r=ev(aug[3]);let nv;switch(aug[2]){case'+=':nv=cur+r;break;case'-=':nv=cur-r;break;case'*=':nv=cur*r;break;case'/=':nv=cur/r;break;case'%=':nv=cur%r;break;case'..=':nv=String(cur)+String(r);break;}assign(aug[1],nv);j++;continue;}
+const la=line.match(/^local\s+([\w,\s:]+)\s*=\s*(.+)$/);if(la){const names=la[1].split(',').map(s=>s.trim().split(':')[0].trim());const vals=ss(la[2]).map(e=>ev(e));if(vals.length===1&&Array.isArray(vals[0])&&names.length>1)names.forEach((n,i)=>V[n]=vals[0][i]);else names.forEach((n,i)=>V[n]=vals[i]!==undefined?vals[i]:null);j++;continue;}
+if(line.match(/^local\s+\w+/)){V[line.replace(/^local\s+/,'').split(':')[0].trim()]=null;j++;continue;}
+const asg=line.match(/^([\w.]+(?:\[.+?\])?)\s*=\s*(.+)$/);if(asg&&!line.includes('==')){assign(asg[1],ev(asg[2]));j++;continue;}
+ev(line);j++;}return null;}
+return O;
+}
+
+// ═══ TAB SWITCHING ═══
+function switchTab(t){
+  document.getElementById('learnView').style.display=t==='learn'?'grid':'none';
+  document.getElementById('robotView').style.display=t==='robot'?'grid':'none';
+  document.getElementById('tab-learn').classList.toggle('act',t==='learn');
+  document.getElementById('tab-robot').classList.toggle('act',t==='robot');
+  if(t==='robot'&&!window._robotInit){window._robotInit=true;initRobot();}
+}
+
+// ═══ ROBOT ENGINE ═══
+const RLEVELS=[
+  {name:"First Steps",w:6,h:6,
+   obj:"Move the robot to the 🟢 goal using <code>robot.move_right()</code> and <code>robot.move_down()</code>.",
+   hint:"# Move right 3 times, then down 3 times\nrobot.move_right()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[3,3]],walls:[],gems:[],
+   api:["robot:moveUp()","robot:moveDown()","robot:moveLeft()","robot:moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Loops",w:7,h:5,
+   obj:"Use a <code>for</code> loop to move the robot 6 spaces right to reach the goal.",
+   hint:"# Use a loop instead of repeating!\nfor i in range(6):\n    robot.move_right()",
+   bot:[0,2],goal:[[6,2]],walls:[],gems:[],
+   api:["for i = 1, n do:","robot.move_up/down/left/right()"],
+   check:s=>s.goals===1},
+  {name:"Gem Collector",w:7,h:7,
+   obj:"Collect all 💎 gems. Use <code>robot.grab()</code> when standing on a gem.",
+   hint:"# Collect gems in a line\nfor i in range(5):\n    robot.move_right()\n    robot.grab()",
+   bot:[0,3],goal:[],gems:[[1,3],[2,3],[3,3],[4,3],[5,3]],walls:[],
+   api:["robot:grab()","robot:hasGem()","robot:gemsLeft()"],
+   check:s=>s.gems>=5},
+  {name:"Walls",w:8,h:8,
+   obj:"Navigate around walls to reach the goal. Plan your path!",
+   hint:"# Go right, then navigate around the wall\nfor i in range(3):\n    robot.move_right()\nfor i in range(4):\n    robot.move_down()\nfor i in range(4):\n    robot.move_right()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[7,6]],walls:[[3,0],[3,1],[3,2],[3,3],[3,4],[5,3],[5,4],[5,5],[5,6],[5,7]],gems:[],
+   api:["robot:canMove(dir)","robot:getPos()","robot:moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Sensing",w:8,h:6,
+   obj:"Use <code>robot.can_move()</code> to navigate a maze. Check before you move!",
+   hint:'-- Wall-following algorithm\nfor step = 1, 30 do\n    if robot:canMove("right"):\n        robot:moveRight()\n    elseif robot:canMove("down"):\n        robot:moveDown()\n    elif robot:canMove("left"):\n        robot:moveLeft()\n    else then\n        robot thenmoveUp()\nend',
+   bot:[0,0],goal:[[7,5]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,2],[3,3],[3,4],[3,5],[5,0],[5,1],[5,2],[5,3],[6,3],[7,0],[7,1],[7,2],[7,3]],
+   api:['robot:canMove("up"/"down"/"left"/"right")','if/elif/else','robot:getPos() → (x,y)'],
+   check:s=>s.goals===1},
+  {name:"Functions",w:8,h:8,
+   obj:"Define a function to collect a row of gems, then call it 3 times.",
+   hint:"def collect_row():\n    for i in range(6):\n        robot.move_right()\n        robot.grab()\n    # Go back and down\n    for i in range(6):\n        robot.move_left()\n    robot.move_down()\n\ncollect_row()\ncollect_row()\ncollect_row()",
+   bot:[0,1],goal:[],gems:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3]],walls:[],
+   api:["def my_function():","robot:grab()","Use functions to avoid repeating code"],
+   check:s=>s.gems>=18},
+  {name:"While Loop",w:8,h:8,
+   obj:"Use <code>while</code> and <code>robot.can_move()</code> to walk until you hit a wall, then turn.",
+   hint:'-- Walk right until wall, then down, repeat\nwhile robot:canMove("right"):\n    robot:moveRight()\nwhile robot:canMove("down"):\n    robot domoveDown()',
+   bot:[0,0],goal:[[7,7]],walls:[[4,0],[4,1],[4,2],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4]],gems:[],
+   api:['while condition:','robot:canMove("dir")','Combine while + sensing'],
+   check:s=>s.goals===1},
+  {name:"Zigzag",w:10,h:8,
+   obj:"Collect ALL gems in a zigzag pattern. Use variables to track direction.",
+   hint:'going_right = true\nfor row = 1, 6 do\n    for col = 1, 8 do\n        robot:grab()\n        if going_right:\n            if robot:canMove("right"):\n                robot:moveRight()\n        else\n            if robot:canMove("left"):\n                robot:moveLeft()\n    robot thenmoveDown()\n    going_right = not going_right\n    end\nend',
+   bot:[0,0],goal:[],gems:(()=>{const g=[];for(let y=0;y<6;y++)for(let x=0;x<9;x++)g.push([x,y]);return g;})(),walls:[],
+   api:["Variables: going_right = True","not (flip boolean)","Nested for loops"],
+   check:s=>s.gems>=40},
+  {name:"Pathfinder",w:10,h:10,
+   obj:"Navigate a complex maze to reach the goal. Use sensing + while loops.",
+   hint:'-- Right-hand wall following\nfor step = 1, 80 do\n    if robot:atGoal():\n        break\n    if robot:canMove("right"):\n        robot:moveRight()\n    elseif robot:canMove("down"):\n        robot:moveDown()\n    elif robot:canMove("up"):\n        robot:moveUp()\n    elif robot:canMove("left") then\n        robot thenmoveLeft()\nend',
+   bot:[0,0],goal:[[9,9]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,1],[3,2],[3,3],[3,4],[5,0],[5,1],[5,2],[5,3],[5,5],[5,6],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[2,6],[2,7],[2,8],[4,7],[4,8],[4,9],[8,8],[8,9],[6,8],[0,4],[0,5],[9,0],[9,1],[9,2],[9,3],[9,4]],
+   api:['robot:atGoal()','break','Complex navigation'],
+   check:s=>s.goals===1},
+  {name:"Boss Level",w:12,h:10,
+   obj:"Collect all 💎 gems AND reach the 🟢 goal. Use everything you've learned!",
+   hint:'-- Plan your route!\n-- Hint: collect gems first, then navigate to goal\nfor i = 1, 5 do\n    robot:moveRight()\n    robot:grab()\n\nfor i = 1, 4 do\n    robot:moveDown()\n    robot:grab()\n\nfor i = 1, 6 do\n    robot:moveRight()\n\nwhile not robot:atGoal():\n    if robot:canMove("down"):\n        robot:moveDown()\n    elseif robot thencanMove("right") then\n        robot domoveRight()\nend\nend\nend',
+   bot:[0,0],goal:[[11,9]],
+   gems:[[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[8,5],[8,6],[8,7],[8,8],[10,2],[10,3],[10,4]],
+   walls:[[6,0],[6,1],[6,2],[6,3],[6,4],[3,4],[3,5],[3,6],[3,7],[7,6],[7,7],[7,8],[9,0],[9,1],[9,2],[9,5],[9,6],[9,7],[9,8],[0,8],[1,8],[2,8],[5,8],[5,9]],
+   api:['Everything!','Functions, loops, sensing','Plan before coding'],
+   check:s=>s.goals===1&&s.gems>=10}
+];
+
+let rLevel=0,rState=null,rRunning=false,rBeaten=new Set();
+
+function initRobot(){
+  renderRobotLevels();
+  loadRobotLevel(0);
+  // Tab support
+  const ta=E('rCode');
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();robotRun();}
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind2=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind2+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind2.length+ext.length;}
+  });
+}
+
+function renderRobotLevels(){
+  E('rLevelBtns').innerHTML=RLEVELS.map((_,i)=>
+    `<button class="robot-lvl-btn ${i===rLevel?'cur':''} ${rBeaten.has(i)?'beat':''}" onclick="loadRobotLevel(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function loadRobotLevel(i){
+  rLevel=i;
+  const lv=RLEVELS[i];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  E('rLevelBadge').textContent=`Level ${i+1}: ${lv.name}`;
+  E('rObjective').innerHTML=lv.obj;
+  E('rCode').value=lv.hint;
+  E('rConsole').innerHTML='<span class="rc-info">Write code and press Run. Ctrl+Enter to execute.</span>';
+  E('rApiRef').innerHTML='<strong style="color:var(--g)">API:</strong> '+lv.api.map(a=>`<code>${a}</code>`).join(' &nbsp; ');
+  renderRobotLevels();
+  renderGrid();
+}
+
+function renderGrid(){
+  const lv=RLEVELS[rLevel];
+  const g=E('robotGrid');
+  g.style.gridTemplateColumns=`repeat(${lv.w},48px)`;
+  let html='';
+  for(let y=0;y<lv.h;y++){
+    for(let x=0;x<lv.w;x++){
+      const isWall=lv.walls.some(w=>w[0]===x&&w[1]===y);
+      const isGem=lv.gems.some(gm=>gm[0]===x&&gm[1]===y)&&!rState.collected.has(`${x},${y}`);
+      const isGoal=lv.goal.some(gl=>gl[0]===x&&gl[1]===y);
+      let cls='robot-cell';
+      if(isWall)cls+=' wall';
+      else if(isGoal)cls+=' goal';
+      let content='';
+      if(isWall)content='🧱';
+      else if(isGem)content='💎';
+      else if(isGoal)content='🟢';
+      html+=`<div class="${cls}" id="rc_${x}_${y}">${content}</div>`;
+    }
+  }
+  g.innerHTML=html;
+  updateBotPos();
+}
+
+function updateBotPos(){
+  const bot=E('robotBot');
+  const cell=document.getElementById(`rc_${rState.x}_${rState.y}`);
+  if(cell){
+    const gw=E('robotGrid');
+    const gr=gw.getBoundingClientRect();
+    const cr=cell.getBoundingClientRect();
+    bot.style.left=(cr.left-gr.left+cr.width/2-16)+'px';
+    bot.style.top=(cr.top-gr.top+cr.height/2-16)+'px';
+  }
+}
+
+function rLog(msg,cls='rc-ok'){
+  const c=E('rConsole');
+  c.innerHTML+=`<div class="${cls}">${msg}</div>`;
+  c.scrollTop=c.scrollHeight;
+}
+
+async function robotRun(){
+  if(rRunning)return;
+  rRunning=true;
+  E('rRunBtn').disabled=true;
+  // Reset state but keep level
+  const lv=RLEVELS[rLevel];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  renderGrid();
+  E('rConsole').innerHTML='';
+  rLog('Running...','rc-info');
+
+  const code=E('rCode').value;
+  const speed=parseInt(E('rSpeed').value);
+  const actions=[];
+
+  // Parse code using existing interpreter, but capture robot commands
+  try{
+    robotParseLua(code,actions);
+  }catch(e){
+    rLog(`Error: ${e.message}`,'rc-err');
+    rRunning=false;E('rRunBtn').disabled=false;return;
+  }
+
+  // Execute actions with animation
+  for(const act of actions){
+    if(rState.dead)break;
+    await new Promise(r=>setTimeout(r,speed));
+    executeRobotAction(act);
+    updateBotPos();
+    renderGrid();
+  }
+
+  // Check win
+  const lv2=RLEVELS[rLevel];
+  if(lv2.check(rState)){
+    rLog(`✅ Level ${rLevel+1} complete! (+50 XP)`,'rc-ok');
+    if(!rBeaten.has(rLevel)){rBeaten.add(rLevel);xp+=50;updH();}
+    renderRobotLevels();
+  }else if(!rState.dead){
+    rLog(`❌ Objective not met. Gems: ${rState.gems}, Goals reached: ${rState.goals}`,'rc-err');
+  }
+  rLog(`Steps: ${rState.steps}`,'rc-info');
+  rRunning=false;E('rRunBtn').disabled=false;
+}
+
+function robotReset(){
+  if(rRunning)return;
+  loadRobotLevel(rLevel);
+}
+
+function executeRobotAction(act){
+  const lv=RLEVELS[rLevel];
+  const isWall=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+
+  switch(act.type){
+    case'move':{
+      let nx=rState.x,ny=rState.y;
+      if(act.dir==='up')ny--;if(act.dir==='down')ny++;if(act.dir==='left')nx--;if(act.dir==='right')nx++;
+      if(isWall(nx,ny)){rLog(`💥 Can't move ${act.dir} — wall/edge!`,'rc-err');rState.dead=true;return;}
+      rState.x=nx;rState.y=ny;rState.steps++;
+      // Check goal
+      if(lv.goal.some(g=>g[0]===nx&&g[1]===ny))rState.goals=1;
+      // Mark visited
+      const cell=document.getElementById(`rc_${nx}_${ny}`);
+      if(cell&&!cell.classList.contains('goal'))cell.classList.add('visited');
+      break;
+    }
+    case'grab':{
+      const key=`${rState.x},${rState.y}`;
+      if(lv.gems.some(g=>g[0]===rState.x&&g[1]===rState.y)&&!rState.collected.has(key)){
+        rState.collected.add(key);rState.gems++;
+        rLog(`💎 Grabbed gem! (${rState.gems} total)`);
+      }else{
+        rLog('Nothing to grab here.','rc-info');
+      }
+      break;
+    }
+    case'print':rLog(act.msg);break;
+  }
+}
+
+// Parse Python code into robot actions
+
+
+function robotParseLua(code,actions){
+  const lv=RLEVELS[rLevel];const V2={},F2={};
+  const lines=code.split('\n');let sx=lv.bot[0],sy=lv.bot[1],sg=0,scoll=new Set();
+  const isW=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+  function ev2(expr){
+    expr=expr.trim();if(!expr||expr.startsWith('--'))return null;
+    if(expr.startsWith('`')&&expr.endsWith('`'))return expr.slice(1,-1).replace(/\{([^}]+)\}/g,(_,e)=>String(ev2(e)));
+    if((expr[0]==='"'&&expr[expr.length-1]==='"')||(expr[0]==="'"&&expr[expr.length-1]==="'"))return expr.slice(1,-1);
+    if(expr==='true')return true;if(expr==='false')return false;if(expr==='nil')return null;
+    if(!isNaN(expr)&&expr!=='')return Number(expr);
+    if(expr.startsWith('not '))return!ev2(expr.slice(4));
+    if(expr.includes(' or ')){const i=expr.lastIndexOf(' or ');const l=ev2(expr.slice(0,i));return l?l:ev2(expr.slice(i+4));}
+    if(expr.includes(' and ')){const i=expr.lastIndexOf(' and ');const l=ev2(expr.slice(0,i));return l?ev2(expr.slice(i+5)):l;}
+    for(const op of['~=','==','>=','<=','>','<']){const i=expr.indexOf(op);if(i>0){const l=ev2(expr.slice(0,i)),r=ev2(expr.slice(i+op.length));switch(op){case'~=':return l!=r;case'==':return l==r;case'>=':return l>=r;case'<=':return l<=r;case'>':return l>r;case'<':return l<r;}}}
+    for(const op of['+','-']){for(let j=expr.length-1;j>0;j--){if(expr[j]===op&&!'(,= '.includes(expr[j-1])){return op==='+'?ev2(expr.slice(0,j))+ev2(expr.slice(j+1)):ev2(expr.slice(0,j))-ev2(expr.slice(j+1));}}}
+    for(const op of['*','/','%']){for(let j=expr.length-1;j>0;j--){if(expr[j]===op){return op==='*'?ev2(expr.slice(0,j))*ev2(expr.slice(j+1)):op==='/'?ev2(expr.slice(0,j))/ev2(expr.slice(j+1)):ev2(expr.slice(0,j))%ev2(expr.slice(j+1));}}}
+    if(expr[0]==='#'){const v=ev2(expr.slice(1));return Array.isArray(v)?v.length:0;}
+    if(expr.match(/^robot:canMove\(/)){const dir=ev2(expr.match(/\((.+)\)/)[1]);let nx=sx,ny=sy;if(dir==='up')ny--;if(dir==='down')ny++;if(dir==='left')nx--;if(dir==='right')nx++;return!isW(nx,ny);}
+    if(expr==='robot:hasGem()')return lv.gems.some(g=>g[0]===sx&&g[1]===sy)&&!scoll.has(`${sx},${sy}`);
+    if(expr==='robot:gemsLeft()')return lv.gems.length-scoll.size;
+    if(expr==='robot:atGoal()')return lv.goal.some(g=>g[0]===sx&&g[1]===sy);
+    if(expr.match(/^print\(/)){actions.push({type:'print',msg:String(ev2(expr.slice(6,-1)))});return null;}
+    const fc=expr.match(/^(\w+)\((.*)\)$/);if(fc&&F2[fc[1]]){const fn=F2[fc[1]];const a2=fc[2]?fc[2].split(',').map(a=>ev2(a.trim())):[];const sv={...V2};if(fn.p)fn.p.forEach((p,i)=>V2[p]=a2[i]);for(const bl of fn.b){const r=exR(bl.trim());if(r)break;}Object.assign(V2,sv);return null;}
+    if(V2[expr]!==undefined)return V2[expr];return null;
+  }
+  function exR(line){
+    if(!line||line.startsWith('--')||line==='end')return null;
+    if(line==='break')return{__brk:true};if(line==='continue')return{__cont:true};
+    if(actions.length>500)throw new Error('Too many actions (infinite loop?)');
+    if(line==='robot:moveUp()'){actions.push({type:'move',dir:'up'});sy--;return;}
+    if(line==='robot:moveDown()'){actions.push({type:'move',dir:'down'});sy++;return;}
+    if(line==='robot:moveLeft()'){actions.push({type:'move',dir:'left'});sx--;return;}
+    if(line==='robot:moveRight()'){actions.push({type:'move',dir:'right'});sx++;return;}
+    if(line==='robot:grab()'){const k=`${sx},${sy}`;if(lv.gems.some(g=>g[0]===sx&&g[1]===sy)&&!scoll.has(k)){scoll.add(k);sg++;}actions.push({type:'grab'});return;}
+    const aug=line.match(/^(\w+)\s*(\+=|-=|\*=)\s*(.+)$/);if(aug){const r=ev2(aug[3]);switch(aug[2]){case'+=':V2[aug[1]]=(V2[aug[1]]||0)+r;break;case'-=':V2[aug[1]]=(V2[aug[1]]||0)-r;break;case'*=':V2[aug[1]]=(V2[aug[1]]||0)*r;break;}return;}
+    const la=line.match(/^local\s+(\w+)\s*=\s*(.+)$/);if(la){V2[la[1]]=ev2(la[2]);return;}
+    const asg=line.match(/^(\w+)\s*=\s*(.+)$/);if(asg&&!line.includes('==')){V2[asg[1]]=ev2(asg[2]);return;}
+    ev2(line);
+  }
+  function runRB(block){for(const l of block){if(actions.length>500)throw new Error('Too many actions');const r=exR(l.trim());if(r)return r;}return null;}
+  let i=0;
+  while(i<lines.length){
+    if(actions.length>500)throw new Error('Too many actions (infinite loop?)');
+    const line=lines[i].trim();if(!line||line.startsWith('--')){i++;continue;}
+    const lf=line.match(/^local\s+function\s+(\w+)\((.*?)\)$/);
+    if(lf){i++;const body=[];let d=1;while(i<lines.length&&d>0){const l=lines[i].trim();if(l.match(/\b(function|if|for|while|repeat)\b/)&&(l.match(/\b(then|do)$/)||l.match(/^function/)))d++;if(l==='end')d--;if(d>0)body.push(lines[i]);i++;}F2[lf[1]]={p:lf[2]?lf[2].split(',').map(s=>s.trim()):[],b:body};continue;}
+    const fnm=line.match(/^for\s+(\w+)\s*=\s*(.+?),\s*(.+?)(?:,\s*(.+?))?\s+do$/);
+    if(fnm){i++;const body=[];let d=1;while(i<lines.length&&d>0){const l=lines[i].trim();if(l.match(/^(for|while|if|repeat)\b/)&&l.match(/\b(do|then)$/))d++;if(l==='end')d--;if(d>0)body.push(lines[i]);i++;}for(let k=ev2(fnm[2]),stop=ev2(fnm[3]),step=fnm[4]?ev2(fnm[4]):1;step>0?k<=stop:k>=stop;k+=step){V2[fnm[1]]=k;const r=runRB(body);if(r&&r.__brk)break;if(r&&r.__cont)continue;}continue;}
+    const wm=line.match(/^while\s+(.+)\s+do$/);
+    if(wm){i++;const body=[];let d=1;while(i<lines.length&&d>0){const l=lines[i].trim();if(l.match(/^(for|while|if|repeat)\b/)&&l.match(/\b(do|then)$/))d++;if(l==='end')d--;if(d>0)body.push(lines[i]);i++;}let s=0;while(ev2(wm[1])&&s++<500){const r=runRB(body);if(r&&r.__brk)break;}continue;}
+    const ifm=line.match(/^if\s+(.+)\s+then$/);
+    if(ifm){i++;const ib=[],eifs=[],eb=[];let d=1,sec='if';while(i<lines.length&&d>0){const l=lines[i].trim();if(l.match(/^(if|for|while|repeat)\b/)&&l.match(/\b(then|do)$/))d++;if(l==='end')d--;if(d===1&&l.match(/^elseif\s+(.+)\s+then$/)){eifs.push({c:l.match(/^elseif\s+(.+)\s+then$/)[1],b:[]});sec='ei';i++;continue;}if(d===1&&l==='else'){sec='el';i++;continue;}if(d>0){if(sec==='if')ib.push(lines[i]);else if(sec==='ei')eifs[eifs.length-1].b.push(lines[i]);else eb.push(lines[i]);}i++;}let ran=false;if(ev2(ifm[1])){runRB(ib);ran=true;}if(!ran)for(const e of eifs){if(ev2(e.c)){runRB(e.b);ran=true;break;}}if(!ran&&eb.length)runRB(eb);continue;}
+    exR(line);i++;
+  }
+}
+
+// ═══ INIT ═══
+rSB();go(0);
+</script>
+</body>
+</html>
